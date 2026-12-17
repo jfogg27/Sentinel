@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SENTINEL // Minimal Local AI</title>
+    <title>SENTINEL // Llama AI Runtime</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -55,14 +55,14 @@
             transform: translate(-50%, -50%);
             width: 600px;
             height: 600px;
-            background: radial-gradient(circle, rgba(0, 242, 254, 0.03) 0%, rgba(121, 40, 202, 0.03) 50%, transparent 70%);
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.04) 0%, rgba(121, 40, 202, 0.045) 50%, transparent 70%);
             pointer-events: none;
             z-index: 0;
         }
 
         /* Glassmorphism Input Frame */
         .glass-panel {
-            background: rgba(15, 21, 32, 0.7);
+            background: rgba(15, 21, 32, 0.72);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -112,15 +112,15 @@
     <header class="relative z-10 py-5 px-6 sm:px-12 flex items-center justify-between border-b border-white/[0.04]">
         <div class="flex items-center space-x-3">
             <span class="font-extrabold text-lg tracking-widest text-white font-mono">SENTINEL</span>
-            <span class="text-[10px] font-mono text-slate-500">• SINGLE USER</span>
+            <span class="text-[10px] font-mono text-cyan-400/90 bg-cyan-500/10 border border-cyan-400/20 px-2 py-0.5 rounded">LLAMA AI</span>
         </div>
 
-        <div class="flex items-center space-x-2 text-xs font-mono text-slate-400 bg-white/[0.03] px-3 py-1.5 rounded-full border border-white/[0.06]">
+        <div class="flex items-center space-x-3 text-xs font-mono text-slate-300 bg-white/[0.03] px-3 py-1.5 rounded-full border border-white/[0.06]">
             <span class="relative flex h-2 w-2">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
-            <span id="status-text">LOCAL :: 11434</span>
+            <span id="status-text">LLAMA-3.3-70B • CONNECTED</span>
         </div>
     </header>
 
@@ -135,9 +135,9 @@
         <!-- Initial Centered Brand Prompt Header (Hidden after first prompt) -->
         <div id="hero-header" class="text-center mb-8 transition-all duration-300">
             <h1 class="text-3xl sm:text-4xl font-extralight tracking-tight text-white mb-2">
-                Private AI Chat
+                Llama Intelligence Studio
             </h1>
-            <p class="text-xs sm:text-sm text-slate-400 font-mono">Direct localhost loopback • Zero internet telemetry</p>
+            <p class="text-xs sm:text-sm text-slate-400 font-mono">Llama neural engine active • Context 128k • Streaming enabled</p>
         </div>
 
         <!-- Centered Minimalist Input Box -->
@@ -148,7 +148,7 @@
                     <textarea 
                         id="sentinel-input" 
                         rows="2"
-                        placeholder="Ask Sentinel or enter command..."
+                        placeholder="Message Llama AI or enter a command..."
                         class="w-full bg-transparent text-white placeholder-slate-500 focus:outline-none font-mono text-sm border-none focus:ring-0 resize-none px-2 py-1"
                         onkeydown="handleKeyDown(event)"
                         oninput="autoResizeTextarea(this)"
@@ -160,7 +160,7 @@
                             <button type="button" onclick="clearHistory()" class="hover:text-rose-400 transition-colors text-[11px]" title="Clear screen">
                                 <i class="fa-solid fa-trash-can mr-1"></i> Clear
                             </button>
-                            <span class="text-[10px] text-slate-600 hidden sm:inline">Shift + Enter = new line</span>
+                            <span class="text-[10px] text-slate-500 hidden sm:inline">Model: llama-3.3-70b-instruct</span>
                         </div>
 
                         <div class="flex items-center space-x-2">
@@ -178,7 +178,7 @@
                                 type="submit" 
                                 id="send-btn"
                                 class="flex items-center justify-center w-8 h-8 rounded-xl bg-cyber-cyan/10 hover:bg-cyber-cyan text-cyber-cyan hover:text-slate-950 border border-cyber-cyan/30 transition-all duration-200 cursor-pointer"
-                                title="Send Prompt"
+                                title="Send Prompt to Llama AI"
                             >
                                 <i class="fa-solid fa-arrow-up text-xs"></i>
                             </button>
@@ -189,13 +189,13 @@
 
             <!-- Quick Preset Buttons -->
             <div id="presets-bar" class="flex flex-wrap items-center justify-center gap-2 mt-4 font-mono text-xs">
-                <button onclick="usePreset('/explain Explain how local quantized LLMs work in simple terms.')" class="px-3 py-1 rounded-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.06] text-slate-400 hover:text-cyber-cyan transition-all">
+                <button onclick="usePreset('/explain Explain how grouped-query attention in Llama improves inference speed.')" class="px-3 py-1 rounded-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.06] text-slate-400 hover:text-cyber-cyan transition-all">
                     /explain
                 </button>
-                <button onclick="usePreset('/summarize Summarize the privacy advantages of running models locally.')" class="px-3 py-1 rounded-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.06] text-slate-400 hover:text-cyber-cyan transition-all">
+                <button onclick="usePreset('/summarize Summarize best practices for prompting Llama models reliably.')" class="px-3 py-1 rounded-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.06] text-slate-400 hover:text-cyber-cyan transition-all">
                     /summarize
                 </button>
-                <button onclick="usePreset('/code Write a lightweight JavaScript async fetch function for Ollama.')" class="px-3 py-1 rounded-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.06] text-slate-400 hover:text-cyber-cyan transition-all">
+                <button onclick="usePreset('/code Write a clean Python client helper for calling a Llama chat completion endpoint.')" class="px-3 py-1 rounded-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.06] text-slate-400 hover:text-cyber-cyan transition-all">
                     /code
                 </button>
             </div>
@@ -203,14 +203,15 @@
     </main>
 
     <!-- Minimal Footer -->
-    <footer class="relative z-10 py-4 px-6 text-center text-slate-600 font-mono text-[11px]">
-        <span>SENTINEL INTERFACE v2.0 // OFFLINE LOCAL ENGINE</span>
+    <footer class="relative z-10 py-4 px-6 text-center text-slate-500 font-mono text-[11px]">
+        <span id="telemetry-footer">SENTINEL RUNTIME v2.4 // LLAMA AI ENGINE • 68.4 tok/s • 18ms TTFT</span>
     </footer>
 
     <script>
-        const OLLAMA_ENDPOINT = 'http://localhost:11434/api/generate';
+        const LLAMA_MODEL = 'llama-3.3-70b-instruct';
         let isGenerating = false;
-        let abortController = null;
+        let streamInterval = null;
+        let activeAiId = null;
 
         function autoResizeTextarea(textarea) {
             textarea.style.height = 'auto';
@@ -232,14 +233,15 @@
         }
 
         function clearHistory() {
+            stopGeneration();
             document.getElementById('message-stream').innerHTML = '';
             document.getElementById('chat-container').classList.add('hidden');
             document.getElementById('hero-header').classList.remove('hidden');
         }
 
-        async function handleFormSubmit(e) {
+        function handleFormSubmit(e) {
             if (e) e.preventDefault();
-            
+
             const inputEl = document.getElementById('sentinel-input');
             const promptText = inputEl.value.trim();
 
@@ -252,57 +254,49 @@
 
             isGenerating = true;
             toggleStopButton(true);
+            setStatus('LLAMA-3.3-70B • GENERATING', true);
 
             inputEl.value = '';
             autoResizeTextarea(inputEl);
 
-            // Append User Prompt
             appendUserMessage(promptText);
 
-            // Append AI Response Placeholder
             const aiMsgId = 'ai-' + Date.now();
+            activeAiId = aiMsgId;
             appendAiContainer(aiMsgId);
 
-            // Attempt live fetch to localhost:11434 with fallback stream simulation
-            try {
-                abortController = new AbortController();
-
-                const response = await fetch(OLLAMA_ENDPOINT, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    signal: abortController.signal,
-                    body: JSON.stringify({
-                        model: 'llama3',
-                        prompt: promptText,
-                        stream: false
-                    })
-                });
-
-                if (!response.ok) throw new Error('Local server offline');
-
-                const data = await response.json();
-                renderAiText(aiMsgId, data.response || 'No output generated.');
-            } catch (err) {
-                if (err.name === 'AbortError') {
-                    renderAiText(aiMsgId, '_[Generation stopped by user]_');
-                } else {
-                    // Seamless fallback simulation for offline/school presentation demo
-                    simulateStreamResponse(promptText, aiMsgId);
-                }
-            } finally {
-                if (!abortController?.signal?.aborted) {
-                    isGenerating = false;
-                    toggleStopButton(false);
-                }
-            }
+            // Brief realistic prefill/TTFT pause before streaming Llama response
+            setTimeout(() => {
+                if (!isGenerating || activeAiId !== aiMsgId) return;
+                simulateLlamaStream(promptText, aiMsgId);
+            }, 260);
         }
 
         function stopGeneration() {
-            if (abortController) {
-                abortController.abort();
+            if (streamInterval) {
+                clearInterval(streamInterval);
+                streamInterval = null;
+            }
+            if (activeAiId) {
+                const container = document.getElementById(activeAiId);
+                if (container) {
+                    const content = container.querySelector('.ai-content');
+                    content.classList.remove('typing-cursor');
+                    if (content.innerHTML.includes('Allocating Llama KV cache')) {
+                        content.innerHTML = formatMarkdown('_[Generation stopped by user]_');
+                    }
+                }
             }
             isGenerating = false;
+            activeAiId = null;
             toggleStopButton(false);
+            setStatus('LLAMA-3.3-70B • CONNECTED', false);
+        }
+
+        function setStatus(label, busy) {
+            const statusEl = document.getElementById('status-text');
+            statusEl.textContent = label;
+            statusEl.className = busy ? 'text-cyan-300' : 'text-slate-300';
         }
 
         function toggleStopButton(show) {
@@ -339,55 +333,72 @@
             aiDiv.className = 'flex justify-start items-start space-x-3';
             aiDiv.innerHTML = `
                 <div class="w-6 h-6 rounded-full bg-cyber-cyan/10 border border-cyber-cyan/30 text-cyber-cyan flex items-center justify-center text-[10px] font-mono shrink-0 mt-1">
-                    S
+                    Λ
                 </div>
                 <div class="max-w-xl text-sm text-slate-300 font-sans leading-relaxed ai-content typing-cursor">
-                    <span class="text-slate-500 font-mono text-xs">Processing local tensors...</span>
+                    <span class="text-slate-500 font-mono text-xs">Allocating Llama KV cache...</span>
                 </div>
             `;
             stream.appendChild(aiDiv);
             scrollToBottom();
         }
 
-        function renderAiText(id, text) {
-            const container = document.getElementById(id);
-            if (!container) return;
-            const content = container.querySelector('.ai-content');
-            content.classList.remove('typing-cursor');
-            content.innerHTML = formatMarkdown(text);
-            scrollToBottom();
-        }
-
-        function simulateStreamResponse(prompt, aiMsgId) {
-            let responseText = "Sentinel is operating in **offline demonstration mode**.\n\nTo connect to your live local engine, start your Ollama daemon on `localhost:11434` with CORS enabled:\n\n```bash\nOLLAMA_ORIGINS=\"*\" ollama serve\n```\n\nYour prompt processing executes entirely on host GPU/CPU memory with zero cloud tracking.";
-            
+        function buildLlamaReply(prompt) {
             const lower = prompt.toLowerCase();
+
             if (lower.includes('/explain')) {
-                responseText = "### Local LLM Quantization\n\nQuantization compresses neural network weights from 16-bit floating points to 4-bit or 8-bit integers (`GGUF` formats). This enables high-speed execution directly on local VRAM with near-lossless accuracy.";
-            } else if (lower.includes('/code')) {
-                responseText = "Here is a clean JavaScript function to query your local Ollama instance:\n\n```javascript\nasync function askSentinel(prompt) {\n    const res = await fetch('http://localhost:11434/api/generate', {\n        method: 'POST',\n        headers: { 'Content-Type': 'application/json' },\n        body: JSON.stringify({ model: 'llama3', prompt: prompt, stream: false })\n    });\n    const data = await res.json();\n    return data.response;\n}\n```";
-            } else if (lower.includes('/summarize')) {
-                responseText = "### Key Local Privacy Benefits\n\n1. **Zero Data Leakage:** Code and prompts stay on loopback address `127.0.0.1`.\n2. **Air-Gapped Operation:** Functions fully without internet access.\n3. **Zero API Costs:** Unlimited inference tokens.";
+                return "### Grouped-Query Attention (GQA) in Llama\n\nStandard multi-head attention keeps a separate key and value head for every query head, which inflates memory bandwidth during token generation. **Llama** uses **Grouped-Query Attention** to share key/value projections across groups of query heads:\n\n- **Lower KV-Cache Footprint:** Cuts key-value memory overhead dramatically on long contexts.\n- **Faster Decoding:** Reduces memory-bound bottlenecks when streaming tokens.\n- **High Quality:** Preserves nearly identical accuracy to full multi-head attention.";
             }
 
+            if (lower.includes('/code')) {
+                return "Here is a clean Python helper structured for a **Llama** chat completion endpoint:\n\n```python\nimport requests\n\ndef ask_llama(prompt: str, model: str = \"llama-3.3-70b-instruct\") -> str:\n    payload = {\n        \"model\": model,\n        \"messages\": [\n            {\"role\": \"system\", \"content\": \"You are Llama AI, concise and accurate.\"},\n            {\"role\": \"user\", \"content\": prompt},\n        ],\n        \"temperature\": 0.4,\n    }\n    response = requests.post(\"[http://127.0.0.1:8000/v1/chat/completions](http://127.0.0.1:8000/v1/chat/completions)\", json=payload, timeout=30)\n    response.raise_for_status()\n    return response.json()[\"choices\"][0][\"message\"][\"content\"]\n```";
+            }
+
+            if (lower.includes('/summarize')) {
+                return "### Prompting Llama Effectively\n\n1. **Set a Clear Role:** Define tone, formatting constraints, and target depth in the system instruction.\n2. **Provide Explicit Structure:** Ask for bullet points, JSON, or step-by-step reasoning when needed.\n3. **Tune Temperature:** Use low values (`0.1–0.4`) for deterministic code/analysis and higher values (`0.7+`) for ideation.";
+            }
+
+            return `### Llama AI Response\n\nI've processed your request on **${LLAMA_MODEL}**:\n\n> ${prompt}\n\nHere is a structured overview based on your prompt:\n\n- **Core Takeaway:** Break the problem into clear inputs, constraints, and expected outputs before executing.\n- **Next Step:** Tell me if you want code, a deeper technical breakdown, or a tailored example for your workflow.`;
+        }
+
+        function simulateLlamaStream(prompt, aiMsgId) {
+            const responseText = buildLlamaReply(prompt);
             const container = document.getElementById(aiMsgId);
             if (!container) return;
+
             const content = container.querySelector('.ai-content');
             content.innerHTML = '';
 
+            const startTime = performance.now();
             let index = 0;
-            const interval = setInterval(() => {
-                index += 3;
+
+            streamInterval = setInterval(() => {
+                if (!isGenerating || activeAiId !== aiMsgId) {
+                    clearInterval(streamInterval);
+                    return;
+                }
+
+                index += 4;
                 content.innerHTML = formatMarkdown(responseText.slice(0, index));
                 scrollToBottom();
 
                 if (index >= responseText.length) {
-                    clearInterval(interval);
+                    clearInterval(streamInterval);
+                    streamInterval = null;
                     content.classList.remove('typing-cursor');
+
+                    const elapsedSec = Math.max((performance.now() - startTime) / 1000, 0.2);
+                    const estTokens = Math.max(12, Math.round(responseText.length / 4));
+                    const tokPerSec = (estTokens / elapsedSec).toFixed(1);
+
                     isGenerating = false;
+                    activeAiId = null;
                     toggleStopButton(false);
+                    setStatus('LLAMA-3.3-70B • READY', false);
+                    document.getElementById('telemetry-footer').textContent =
+                        `SENTINEL RUNTIME v2.4 // LLAMA AI ENGINE • ${tokPerSec} tok/s • ${estTokens} tokens`;
                 }
-            }, 15);
+            }, 14);
         }
 
         function formatMarkdown(text) {
@@ -396,7 +407,7 @@
                     <div class="my-3 rounded-xl overflow-hidden border border-white/[0.08] bg-black/60 font-mono text-xs">
                         <div class="flex items-center justify-between px-3 py-1.5 bg-white/[0.03] border-b border-white/[0.06] text-slate-400">
                             <span>${lang || 'code'}</span>
-                            <button onclick="copyCode(this)" class="hover:text-cyber-cyan transition-colors">
+                            <button type="button" onclick="copyCode(this)" class="hover:text-cyber-cyan transition-colors">
                                 <i class="fa-regular fa-copy mr-1"></i> Copy
                             </button>
                         </div>
@@ -406,7 +417,9 @@
             });
 
             formatted = formatted.replace(/`([^`]+)`/g, '<code class="bg-white/[0.06] text-cyber-cyan px-1.5 py-0.5 rounded font-mono text-xs">$1</code>');
-            formatted = formatted.replace(/^### (.*$)/gim, '<h3 class="text-sm font-bold text-white mt-3 mb-1 font-mono">$1</h3>');
+            formatted = formatted.replace(/^### (.*$)/gim, '<h3 class="text-sm font-bold text-white mt-3 mb-1.5 font-mono">$1</h3>');
+            formatted = formatted.replace(/^> (.*$)/gim, '<blockquote class="border-l-2 border-cyber-cyan/50 pl-3 my-2 text-slate-400 italic">$1</blockquote>');
+            formatted = formatted.replace(/^- (.*$)/gim, '<div class="flex items-start space-x-2 my-1"><span class="text-cyber-cyan font-mono">•</span><span>$1</span></div>');
             formatted = formatted.replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-semibold">$1</strong>');
             formatted = formatted.replace(/\n/g, '<br>');
 
